@@ -40,6 +40,21 @@ class AreaOut(BaseModel):
     area: str
     cantidad: int
 
+class AreaEmpleoOut(BaseModel):
+    rama: int
+    nombre: str
+    casos: int
+    pct_formal: float
+    pct_discriminacion: float | None = None
+    alto_reporte_discriminacion: bool = False
+    puntaje: float
+
+class AreasEmpleoOut(BaseModel):
+    formacion: str
+    descripcion_formacion: str
+    casos_referencia: int
+    areas: list[AreaEmpleoOut]
+    nota: str
 
 class PrediccionOut(BaseModel):
     id: uuid.UUID
@@ -56,7 +71,8 @@ class PrediccionOut(BaseModel):
     recomendaciones: list[RecomendacionOut]
     areas_recomendadas: list[AreaOut]
     advertencia: str
-    probabilidades: dict[str, float] | None = None  # solo si MOSTRAR_PROBABILIDADES=true
+    probabilidades: dict[str, float] | None = None
+    areas_empleo: AreasEmpleoOut | None = None
 
 
 class PrediccionResumenOut(BaseModel):

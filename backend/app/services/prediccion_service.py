@@ -21,6 +21,7 @@ from app.schemas.prediccion import (
     RecomendacionOut,
 )
 from app.services import modelo_sync_service, perfil_service
+from app.inference.areas_empleo import recomendar_areas
 
 logger = logging.getLogger(__name__)
 
@@ -138,6 +139,8 @@ def a_respuesta(p: Prediccion) -> PrediccionOut:
             "Empleado_Formal": float(p.prob_formal),
             "Empleado_Informal": float(p.prob_informal),
         }
+    snap = p.inputs_snapshot or {}
+    areas_empleo = recomendar_areas(snap.get("nivel_educ_venezuela", "1.0"), snap.get("obtuvo_titulo"))
 
     return PrediccionOut(
         id=p.id,
@@ -155,6 +158,7 @@ def a_respuesta(p: Prediccion) -> PrediccionOut:
         areas_recomendadas=[AreaOut(area=a, cantidad=n) for a, n in areas.items()],
         advertencia=ADVERTENCIA,
         probabilidades=probabilidades,
+        areas_empleo=areas_empleo,
     )
 
 

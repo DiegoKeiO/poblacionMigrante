@@ -16,3 +16,5 @@ catboost==1.2.10
 shap
 pandas
 numpy
+reportlab
+qrcode[pil]

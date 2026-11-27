@@ -1,0 +1,528 @@
+{
+ "meta": {
+  "fuente": "dataset_bi_historico.csv (ENAHOPV)",
+  "empleados": 6051,
+  "pesos": {
+   "acceso": 0.2,
+   "formalidad": 0.55,
+   "discriminacion": 0.25
+  },
+  "min_casos": 25,
+  "k_suavizado": 20,
+  "tasa_discriminacion_global": 0.4892,
+  "umbral_discriminacion": 0.55
+ },
+ "ramas": {
+  "1": "Agricultura y ganadería",
+  "2": "Silvicultura",
+  "3": "Pesca y acuicultura",
+  "6": "Extracción de petróleo y gas",
+  "7": "Minería de metales",
+  "8": "Otras minas y canteras",
+  "9": "Servicios de apoyo a la minería",
+  "10": "Elaboración de alimentos",
+  "11": "Elaboración de bebidas",
+  "13": "Fabricación de textiles",
+  "14": "Confección de prendas de vestir",
+  "15": "Cuero y calzado",
+  "16": "Madera y corcho",
+  "17": "Papel",
+  "18": "Impresión",
+  "19": "Refinación de petróleo",
+  "20": "Fabricación de químicos",
+  "21": "Productos farmacéuticos",
+  "22": "Caucho y plástico",
+  "23": "Minerales no metálicos",
+  "24": "Metalurgia",
+  "25": "Productos de metal",
+  "27": "Equipo eléctrico",
+  "28": "Maquinaria y equipo",
+  "29": "Vehículos automotores",
+  "30": "Otro equipo de transporte",
+  "31": "Fabricación de muebles",
+  "32": "Otras industrias manufactureras",
+  "33": "Reparación e instalación de maquinaria",
+  "35": "Electricidad y gas",
+  "36": "Suministro de agua",
+  "38": "Gestión de residuos",
+  "41": "Construcción de edificios",
+  "42": "Ingeniería civil",
+  "43": "Construcción especializada",
+  "45": "Venta y reparación de vehículos",
+  "46": "Comercio al por mayor",
+  "47": "Comercio al por menor",
+  "49": "Transporte terrestre",
+  "50": "Transporte acuático",
+  "51": "Transporte aéreo",
+  "52": "Almacenamiento y logística",
+  "53": "Mensajería y correo",
+  "55": "Alojamiento",
+  "56": "Restaurantes y servicio de comidas",
+  "59": "Producción audiovisual",
+  "61": "Telecomunicaciones",
+  "62": "Programación e informática",
+  "63": "Servicios de información",
+  "64": "Servicios financieros",
+  "65": "Seguros",
+  "66": "Actividades auxiliares financieras",
+  "68": "Actividades inmobiliarias",
+  "69": "Actividades jurídicas y contables",
+  "70": "Consultoría de gestión",
+  "71": "Arquitectura e ingeniería",
+  "73": "Publicidad y estudios de mercado",
+  "74": "Diseño y otras actividades profesionales",
+  "75": "Veterinaria",
+  "77": "Alquiler de equipos",
+  "78": "Empleo y selección de personal",
+  "79": "Agencias de viajes",
+  "80": "Seguridad e investigación",
+  "81": "Limpieza y mantenimiento de edificios",
+  "82": "Servicios administrativos y de oficina",
+  "84": "Administración pública",
+  "85": "Enseñanza",
+  "86": "Salud humana",
+  "87": "Cuidado residencial",
+  "88": "Asistencia social sin alojamiento",
+  "90": "Artes y espectáculos",
+  "92": "Juegos de azar",
+  "93": "Deportes y recreación",
+  "94": "Organizaciones asociativas",
+  "95": "Reparación de computadoras y enseres",
+  "96": "Otros servicios personales",
+  "97": "Trabajo del hogar"
+ },
+ "formaciones": {
+  "alta": {
+   "casos": 760,
+   "formalidad_promedio": 0.2026,
+   "areas": [
+    {
+     "rama": 86,
+     "nombre": "Salud humana",
+     "casos": 45,
+     "pct_formal": 0.355,
+     "pct_discriminacion": 0.462,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.7788
+    },
+    {
+     "rama": 85,
+     "nombre": "Enseñanza",
+     "casos": 46,
+     "pct_formal": 0.25,
+     "pct_discriminacion": 0.426,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.6236
+    },
+    {
+     "rama": 56,
+     "nombre": "Restaurantes y servicio de comidas",
+     "casos": 133,
+     "pct_formal": 0.126,
+     "pct_discriminacion": 0.48,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.4471
+    },
+    {
+     "rama": 46,
+     "nombre": "Comercio al por mayor",
+     "casos": 26,
+     "pct_formal": 0.226,
+     "pct_discriminacion": 0.493,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.4308
+    },
+    {
+     "rama": 47,
+     "nombre": "Comercio al por menor",
+     "casos": 99,
+     "pct_formal": 0.115,
+     "pct_discriminacion": 0.466,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3823
+    },
+    {
+     "rama": 10,
+     "nombre": "Elaboración de alimentos",
+     "casos": 38,
+     "pct_formal": 0.177,
+     "pct_discriminacion": 0.494,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3501
+    },
+    {
+     "rama": 45,
+     "nombre": "Venta y reparación de vehículos",
+     "casos": 28,
+     "pct_formal": 0.152,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2233
+    },
+    {
+     "rama": 96,
+     "nombre": "Otros servicios personales",
+     "casos": 55,
+     "pct_formal": 0.086,
+     "pct_discriminacion": 0.509,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.1738
+    },
+    {
+     "rama": 49,
+     "nombre": "Transporte terrestre",
+     "casos": 59,
+     "pct_formal": 0.103,
+     "pct_discriminacion": 0.584,
+     "alto_reporte_discriminacion": true,
+     "puntaje": 0.0957
+    }
+   ]
+  },
+  "baja": {
+   "casos": 1939,
+   "formalidad_promedio": 0.0851,
+   "areas": [
+    {
+     "rama": 43,
+     "nombre": "Construcción especializada",
+     "casos": 44,
+     "pct_formal": 0.202,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.6112
+    },
+    {
+     "rama": 81,
+     "nombre": "Limpieza y mantenimiento de edificios",
+     "casos": 36,
+     "pct_formal": 0.158,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.4556
+    },
+    {
+     "rama": 96,
+     "nombre": "Otros servicios personales",
+     "casos": 106,
+     "pct_formal": 0.043,
+     "pct_discriminacion": 0.344,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3952
+    },
+    {
+     "rama": 49,
+     "nombre": "Transporte terrestre",
+     "casos": 221,
+     "pct_formal": 0.096,
+     "pct_discriminacion": 0.51,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3886
+    },
+    {
+     "rama": 52,
+     "nombre": "Almacenamiento y logística",
+     "casos": 36,
+     "pct_formal": 0.135,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3654
+    },
+    {
+     "rama": 10,
+     "nombre": "Elaboración de alimentos",
+     "casos": 116,
+     "pct_formal": 0.068,
+     "pct_discriminacion": 0.427,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3599
+    },
+    {
+     "rama": 46,
+     "nombre": "Comercio al por mayor",
+     "casos": 78,
+     "pct_formal": 0.116,
+     "pct_discriminacion": 0.52,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3514
+    },
+    {
+     "rama": 14,
+     "nombre": "Confección de prendas de vestir",
+     "casos": 26,
+     "pct_formal": 0.101,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3465
+    },
+    {
+     "rama": 56,
+     "nombre": "Restaurantes y servicio de comidas",
+     "casos": 371,
+     "pct_formal": 0.047,
+     "pct_discriminacion": 0.523,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.318
+    },
+    {
+     "rama": 47,
+     "nombre": "Comercio al por menor",
+     "casos": 265,
+     "pct_formal": 0.059,
+     "pct_discriminacion": 0.503,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3168
+    },
+    {
+     "rama": 45,
+     "nombre": "Venta y reparación de vehículos",
+     "casos": 117,
+     "pct_formal": 0.046,
+     "pct_discriminacion": 0.437,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2838
+    },
+    {
+     "rama": 25,
+     "nombre": "Productos de metal",
+     "casos": 28,
+     "pct_formal": 0.085,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2192
+    },
+    {
+     "rama": 41,
+     "nombre": "Construcción de edificios",
+     "casos": 151,
+     "pct_formal": 0.024,
+     "pct_discriminacion": 0.485,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.1757
+    },
+    {
+     "rama": 97,
+     "nombre": "Trabajo del hogar",
+     "casos": 38,
+     "pct_formal": 0.009,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.1268
+    }
+   ]
+  },
+  "media": {
+   "casos": 3352,
+   "formalidad_promedio": 0.1137,
+   "areas": [
+    {
+     "rama": 82,
+     "nombre": "Servicios administrativos y de oficina",
+     "casos": 25,
+     "pct_formal": 0.36,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.5884
+    },
+    {
+     "rama": 80,
+     "nombre": "Seguridad e investigación",
+     "casos": 38,
+     "pct_formal": 0.313,
+     "pct_discriminacion": 0.537,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.5249
+    },
+    {
+     "rama": 85,
+     "nombre": "Enseñanza",
+     "casos": 29,
+     "pct_formal": 0.256,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.4734
+    },
+    {
+     "rama": 86,
+     "nombre": "Salud humana",
+     "casos": 50,
+     "pct_formal": 0.23,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.4166
+    },
+    {
+     "rama": 96,
+     "nombre": "Otros servicios personales",
+     "casos": 221,
+     "pct_formal": 0.085,
+     "pct_discriminacion": 0.343,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.4029
+    },
+    {
+     "rama": 43,
+     "nombre": "Construcción especializada",
+     "casos": 80,
+     "pct_formal": 0.169,
+     "pct_discriminacion": 0.45,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3895
+    },
+    {
+     "rama": 47,
+     "nombre": "Comercio al por menor",
+     "casos": 543,
+     "pct_formal": 0.094,
+     "pct_discriminacion": 0.505,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3477
+    },
+    {
+     "rama": 49,
+     "nombre": "Transporte terrestre",
+     "casos": 388,
+     "pct_formal": 0.113,
+     "pct_discriminacion": 0.491,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3469
+    },
+    {
+     "rama": 95,
+     "nombre": "Reparación de computadoras y enseres",
+     "casos": 33,
+     "pct_formal": 0.126,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.3333
+    },
+    {
+     "rama": 46,
+     "nombre": "Comercio al por mayor",
+     "casos": 142,
+     "pct_formal": 0.188,
+     "pct_discriminacion": 0.552,
+     "alto_reporte_discriminacion": true,
+     "puntaje": 0.3329
+    },
+    {
+     "rama": 56,
+     "nombre": "Restaurantes y servicio de comidas",
+     "casos": 685,
+     "pct_formal": 0.063,
+     "pct_discriminacion": 0.522,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.322
+    },
+    {
+     "rama": 94,
+     "nombre": "Organizaciones asociativas",
+     "casos": 26,
+     "pct_formal": 0.15,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2987
+    },
+    {
+     "rama": 10,
+     "nombre": "Elaboración de alimentos",
+     "casos": 165,
+     "pct_formal": 0.126,
+     "pct_discriminacion": 0.496,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2954
+    },
+    {
+     "rama": 31,
+     "nombre": "Fabricación de muebles",
+     "casos": 25,
+     "pct_formal": 0.132,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2689
+    },
+    {
+     "rama": 81,
+     "nombre": "Limpieza y mantenimiento de edificios",
+     "casos": 66,
+     "pct_formal": 0.126,
+     "pct_discriminacion": 0.507,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2544
+    },
+    {
+     "rama": 55,
+     "nombre": "Alojamiento",
+     "casos": 28,
+     "pct_formal": 0.104,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2414
+    },
+    {
+     "rama": 14,
+     "nombre": "Confección de prendas de vestir",
+     "casos": 47,
+     "pct_formal": 0.085,
+     "pct_discriminacion": 0.448,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2411
+    },
+    {
+     "rama": 25,
+     "nombre": "Productos de metal",
+     "casos": 36,
+     "pct_formal": 0.091,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2218
+    },
+    {
+     "rama": 45,
+     "nombre": "Venta y reparación de vehículos",
+     "casos": 167,
+     "pct_formal": 0.055,
+     "pct_discriminacion": 0.457,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2187
+    },
+    {
+     "rama": 97,
+     "nombre": "Trabajo del hogar",
+     "casos": 61,
+     "pct_formal": 0.043,
+     "pct_discriminacion": 0.418,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.2083
+    },
+    {
+     "rama": 52,
+     "nombre": "Almacenamiento y logística",
+     "casos": 50,
+     "pct_formal": 0.122,
+     "pct_discriminacion": 0.565,
+     "alto_reporte_discriminacion": true,
+     "puntaje": 0.1828
+    },
+    {
+     "rama": 41,
+     "nombre": "Construcción de edificios",
+     "casos": 127,
+     "pct_formal": 0.075,
+     "pct_discriminacion": 0.562,
+     "alto_reporte_discriminacion": true,
+     "puntaje": 0.132
+    },
+    {
+     "rama": 93,
+     "nombre": "Deportes y recreación",
+     "casos": 37,
+     "pct_formal": 0.029,
+     "pct_discriminacion": null,
+     "alto_reporte_discriminacion": false,
+     "puntaje": 0.0036
+    }
+   ]
+  }
+ }
+}

@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     CORS_ORIGINS: str = "http://localhost:5173"
     MOSTRAR_PROBABILIDADES: bool = False
+    PUBLIC_BASE_URL: str = "http://127.0.0.1:8000"
     
     @property
     def cors_origins_list(self) -> list[str]:
