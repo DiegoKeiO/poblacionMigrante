@@ -65,8 +65,12 @@ def listar(db: Session, usuario: Usuario, f: FiltrosHistorial, page: int, page_s
 
 
 def estadisticas(db: Session, usuario: Usuario, f: FiltrosHistorial) -> EstadisticasOut:
+    return construir_estadisticas(db, usuario.institucion_id, usuario.id, f)
+
+
+def construir_estadisticas(db: Session, institucion_id, usuario_id, f: FiltrosHistorial) -> EstadisticasOut:
     _validar(f)
-    d = historial_repo.estadisticas(db, usuario.institucion_id, usuario.id, f)
+    d = historial_repo.estadisticas(db, institucion_id, usuario_id, f)
     total = d["total_filtrado"]
 
     areas = [

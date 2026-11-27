@@ -9,6 +9,7 @@ from app.models.catalogo_regla import CatalogoRegla
 from app.models.perfil_migrante import PerfilMigrante
 from app.models.prediccion import Prediccion
 from app.models.prediccion_recomendacion import PrediccionRecomendacion
+from app.models.usuario import Usuario
 
 LIMA = timezone(timedelta(hours=-5))
 
@@ -21,6 +22,7 @@ class FiltrosHistorial:
     nacionalidad: str | None = None
     sexo: str | None = None
     q: str | None = None
+    trabajador_id: uuid.UUID | None = None
 
 
 def _scope(institucion_id: uuid.UUID, usuario_id: uuid.UUID | None):
@@ -63,6 +65,7 @@ def _ultimas(institucion_id: uuid.UUID, usuario_id: uuid.UUID, f: FiltrosHistori
             sub.c.nivel_riesgo_desempleo,
             sub.c.nivel_prob_formalidad,
             sub.c.n_eval,
+            PerfilMigrante.usuario_registro_id,
             PerfilMigrante.codigo_identificador,
             PerfilMigrante.sexo,
             PerfilMigrante.edad,
@@ -83,6 +86,8 @@ def _ultimas(institucion_id: uuid.UUID, usuario_id: uuid.UUID, f: FiltrosHistori
         q = q.where(PerfilMigrante.nacionalidad == f.nacionalidad)
     if f.q:
         q = q.where(PerfilMigrante.codigo_identificador.ilike(f"%{f.q}%"))
+    if f.trabajador_id:
+        q = q.where(PerfilMigrante.usuario_registro_id == f.trabajador_id)
     return q
 
 
@@ -114,7 +119,6 @@ def estadisticas(db: Session, institucion_id, usuario_id, f: FiltrosHistorial) -
         else_="60+",
     )
 
-    # ---- totales del trabajador (sin filtros)
     registrados = db.scalar(select(func.count()).select_from(PerfilMigrante).where(scope)) or 0
     borradores = db.scalar(
         select(func.count()).select_from(PerfilMigrante).where(scope, PerfilMigrante.estado_formulario == "borrador")
@@ -133,7 +137,6 @@ def estadisticas(db: Session, institucion_id, usuario_id, f: FiltrosHistorial) -
         .where(scope)
     ).one()
 
-    # ---- áreas recomendadas (perfiles con ≥1 recomendación del área, sobre el conjunto filtrado)
     n_perfiles_area = func.count(func.distinct(PrediccionRecomendacion.prediccion_id))
     areas = db.execute(
         select(CatalogoRegla.area_tematica, n_perfiles_area)
@@ -143,7 +146,6 @@ def estadisticas(db: Session, institucion_id, usuario_id, f: FiltrosHistorial) -
         .order_by(desc(n_perfiles_area), CatalogoRegla.area_tematica)
     ).all()
 
-    # ---- actividad mensual: últimos 12 meses (hora de Lima), sin filtros
     ahora = datetime.now(LIMA)
     primer_mes = (ahora.year * 12 + ahora.month - 1) - 11
     desde = datetime(primer_mes // 12, primer_mes % 12 + 1, 1, tzinfo=LIMA)
@@ -174,3 +176,24 @@ def estadisticas(db: Session, institucion_id, usuario_id, f: FiltrosHistorial) -
         "actividad": {m.strftime("%Y-%m"): n for m, n in actividad},
         "meses": [f"{(primer_mes + i) // 12}-{(primer_mes + i) % 12 + 1:02d}" for i in range(12)],
     }
+
+def por_trabajador(db: Session, institucion_id, f: FiltrosHistorial):
+    base = _ultimas(institucion_id, None, f).subquery()
+    cnt = (select(base.c.usuario_registro_id.label("uid"), func.count().label("n"))
+           .group_by(base.c.usuario_registro_id).subquery())
+    n = func.coalesce(cnt.c.n, 0)
+    return db.execute(
+        select(Usuario.id, Usuario.nombre_completo, n)
+        .outerjoin(cnt, cnt.c.uid == Usuario.id)
+        .where(Usuario.institucion_id == institucion_id, Usuario.rol == "trabajador")
+        .order_by(desc(n), Usuario.nombre_completo)
+    ).all()
+
+
+def registros_anonimos(db: Session, institucion_id, f: FiltrosHistorial):
+    base = _ultimas(institucion_id, None, f).subquery()
+    return db.execute(
+        select(base.c.fecha_prediccion, base.c.sexo, base.c.edad, base.c.nacionalidad, base.c.clase_predicha,
+               base.c.nivel_riesgo_desempleo, base.c.nivel_prob_formalidad, base.c.n_eval)
+        .order_by(base.c.fecha_prediccion.desc())
+    ).mappings().all()
