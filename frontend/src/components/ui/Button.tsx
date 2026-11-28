@@ -2,7 +2,7 @@ import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { cn } from "./cn";
 import { Spinner } from "./Spinner";
 
-type Variante = "primario" | "secundario" | "fantasma" | "peligro" | "claro";
+type Variante = "primario" | "secundario" | "fantasma" | "peligro" | "peligroSuave" | "claro";
 type Tamano = "sm" | "md" | "lg";
 
 const variantes: Record<Variante, string> = {
@@ -10,6 +10,7 @@ const variantes: Record<Variante, string> = {
   secundario: "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 hover:border-slate-400",
   fantasma: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
   peligro: "bg-red-600 text-white hover:bg-red-700",
+  peligroSuave: "bg-red-100 text-red-700 hover:bg-red-700",
   claro: "bg-white text-ink hover:bg-slate-100",
 };
 
