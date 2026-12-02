@@ -1,12 +1,7 @@
 import { api } from "./client";
-import type { Institucion, RegistroIn, TokenOut, Usuario } from "./types";
+import type { EnlaceInfo, TokenOut, Usuario } from "./types";
 
 export const authApi = {
-  instituciones: () => api<Institucion[]>("/auth/instituciones", { auth: false }),
-
-  registro: (datos: RegistroIn) =>
-    api<Usuario>("/auth/registro", { method: "POST", body: datos, auth: false }),
-
   login: (correo: string, password: string) =>
     api<TokenOut>("/auth/login", {
       method: "POST",
@@ -15,4 +10,9 @@ export const authApi = {
     }),
 
   me: () => api<Usuario>("/auth/me"),
+
+  consultarEnlace: (token: string) => api<EnlaceInfo>(`/auth/enlaces/${encodeURIComponent(token)}`, { auth: false }),
+
+  usarEnlace: (token: string, password: string) =>
+    api<TokenOut>(`/auth/enlaces/${encodeURIComponent(token)}`, { method: "POST", body: { password }, auth: false }),
 };

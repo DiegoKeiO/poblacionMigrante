@@ -21,7 +21,11 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:5173"
     MOSTRAR_PROBABILIDADES: bool = False
     PUBLIC_BASE_URL: str = "http://127.0.0.1:8000"
-    
+
+    FRONTEND_URL: str = "http://localhost:5173"
+    HORAS_INVITACION: int = 72
+    HORAS_RESTABLECIMIENTO: int = 24
+
     @property
     def cors_origins_list(self) -> list[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]

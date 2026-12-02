@@ -1,17 +1,18 @@
 export type Rol = "trabajador" | "administrador";
 
+export interface Institucion {
+  id: string;
+  nombre: string;
+  siglas: string | null;
+}
+
 export interface Usuario {
   id: string;
   nombre_completo: string;
   correo: string;
   rol: Rol;
   institucion_id: string;
-}
-
-export interface Institucion {
-  id: string;
-  nombre: string;
-  siglas: string | null;
+  institucion: Institucion | null;
 }
 
 export interface TokenOut {
@@ -20,11 +21,34 @@ export interface TokenOut {
   usuario: Usuario;
 }
 
-export interface RegistroIn {
+export type TipoEnlace = "invitacion" | "restablecimiento";
+
+export interface EnlaceInfo {
+  tipo: TipoEnlace;
   nombre_completo: string;
   correo: string;
-  password: string;
-  institucion_id: string;
+  institucion: string;
+  expira: string;
+}
+
+export type EstadoMiembro = "activo" | "pendiente" | "invitacion_vencida" | "desactivado";
+
+export interface Miembro {
+  id: string;
+  nombre_completo: string;
+  correo: string;
+  estado: EstadoMiembro;
+  fecha_creacion: string;
+  perfiles_registrados: number;
+  enlace_tipo: TipoEnlace | null;
+  enlace_expira: string | null;
+}
+
+export interface EnlaceGenerado {
+  miembro: Miembro;
+  tipo: TipoEnlace;
+  url: string;
+  expira: string;
 }
 
 export interface Opcion {

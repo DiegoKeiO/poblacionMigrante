@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { useQueryClient } from "@tanstack/react-query";
 import { authApi } from "@/api/auth.api";
 import { AUTH_EXPIRED_EVENT, expiracionDelToken, tokenStorage } from "@/api/client";
-import type { Rol, Usuario } from "@/api/types";
+import type { Rol, TokenOut, Usuario } from "@/api/types";
 
 interface AuthValor {
   usuario: Usuario | null;
@@ -10,6 +10,7 @@ interface AuthValor {
   sesionVencida: boolean;
   minutosRestantes: number | null;
   login: (correo: string, password: string) => Promise<Usuario>;
+  iniciarSesion: (t: TokenOut) => Usuario;
   logout: () => void;
 }
 
@@ -56,15 +57,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => window.clearInterval(id);
   }, [expira]);
 
-  const login = useCallback(async (correo: string, password: string) => {
-    const { access_token, usuario } = await authApi.login(correo, password);
-    tokenStorage.set(access_token);
-    setExpira(expiracionDelToken(access_token));
-    setAhora(Date.now());
-    setSesionVencida(false);
-    setUsuario(usuario);
-    return usuario;
-  }, []);
+  const iniciarSesion = useCallback(
+    ({ access_token, usuario }: TokenOut) => {
+      queryClient.clear();
+      tokenStorage.set(access_token);
+      setExpira(expiracionDelToken(access_token));
+      setAhora(Date.now());
+      setSesionVencida(false);
+      setUsuario(usuario);
+      setCargando(false);
+      return usuario;
+    },
+    [queryClient],
+  );
+
+  const login = useCallback(
+    async (correo: string, password: string) => iniciarSesion(await authApi.login(correo, password)),
+    [iniciarSesion],
+  );
 
   const logout = useCallback(() => {
     tokenStorage.clear();
@@ -76,8 +86,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const minutosRestantes = expira ? Math.max(0, Math.round((expira - ahora) / 60_000)) : null;
 
   const valor = useMemo(
-    () => ({ usuario, cargando, sesionVencida, minutosRestantes, login, logout }),
-    [usuario, cargando, sesionVencida, minutosRestantes, login, logout],
+    () => ({ usuario, cargando, sesionVencida, minutosRestantes, login, iniciarSesion, logout }),
+    [usuario, cargando, sesionVencida, minutosRestantes, login, iniciarSesion, logout],
   );
 
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>;

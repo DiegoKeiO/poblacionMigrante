@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, LogIn } from "lucide-react";
+import { Eye, EyeOff, KeyRound, LogIn } from "lucide-react";
 import { ApiError } from "@/api/client";
 import { Alert, Button, Field, Input } from "@/components/ui";
 import { rutaInicio, useAuth } from "./AuthContext";
@@ -18,6 +18,7 @@ export default function LoginPage() {
   const [verPassword, setVerPassword] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [ayudaClave, setAyudaClave] = useState(false);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -65,7 +66,15 @@ export default function LoginPage() {
           />
         </Field>
 
-        <Field label="Contraseña" htmlFor="password">
+        <Field
+          label="Contraseña"
+          htmlFor="password"
+          ayuda={
+            <button type="button" onClick={() => setAyudaClave((v) => !v)} className="font-semibold text-brand-700 hover:underline">
+              ¿Olvidó su contraseña?
+            </button>
+          }
+        >
           <div className="relative">
             <Input
               id="password"
@@ -86,6 +95,16 @@ export default function LoginPage() {
             </button>
           </div>
         </Field>
+
+        {ayudaClave && (
+          <div className="flex animate-aparecer gap-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
+            <KeyRound className="mt-0.5 size-4 shrink-0 text-brand-700" />
+            <p>
+              Por seguridad, la contraseña se restablece con un enlace que genera el <strong>administrador de su
+              institución</strong>. Pídale un enlace de restablecimiento: al abrirlo podrá elegir una nueva contraseña.
+            </p>
+          </div>
+        )}
 
         <Button type="submit" tamano="lg" bloque cargando={enviando}>
           {!enviando && <LogIn className="size-4" />}

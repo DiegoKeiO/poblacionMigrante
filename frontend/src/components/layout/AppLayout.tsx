@@ -1,7 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import { BarChart3, ClipboardList, LayoutDashboard, LogOut, UserPlus, type LucideIcon } from "lucide-react";
-import { authApi } from "@/api/auth.api";
+import { BarChart3, ClipboardList, LayoutDashboard, LogOut, UserPlus, Users, type LucideIcon } from "lucide-react";
 import type { Rol } from "@/api/types";
 import { useAuth } from "@/features/auth/AuthContext";
 import { Alert, Badge, cn } from "@/components/ui";
@@ -20,7 +18,10 @@ const NAV: Record<Rol, ItemNav[]> = {
     { to: "/perfiles/nuevo", texto: "Nueva evaluación", icono: UserPlus },
     { to: "/estadisticas", texto: "Estadísticas", icono: BarChart3 },
   ],
-  administrador: [{ to: "/admin", texto: "Dashboard institucional", icono: LayoutDashboard, end: true }],
+  administrador: [
+    { to: "/admin", texto: "Dashboard institucional", icono: LayoutDashboard, end: true },
+    { to: "/admin/equipo", texto: "Equipo", icono: Users },
+  ],
 };
 
 const ROL_LEGIBLE: Record<Rol, string> = { trabajador: "Trabajador de ONG", administrador: "Administrador" };
@@ -37,11 +38,9 @@ function iniciales(nombre: string) {
 export function AppLayout() {
   const { usuario, logout, minutosRestantes } = useAuth();
   const navigate = useNavigate();
-  const instituciones = useQuery({ queryKey: ["instituciones"], queryFn: authApi.instituciones, staleTime: Infinity });
 
   if (!usuario) return null;
-  const institucion = instituciones.data?.find((i) => i.id === usuario.institucion_id);
-  const nombreInstitucion = institucion?.siglas || institucion?.nombre;
+  const nombreInstitucion = usuario.institucion?.siglas || usuario.institucion?.nombre;
 
   const salir = () => {
     logout();

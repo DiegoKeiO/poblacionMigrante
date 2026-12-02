@@ -1,13 +1,15 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { EnConstruccion } from "@/components/layout/EnConstruccion";
 import { NoEncontrado } from "@/components/layout/NoEncontrado";
 import { rutaInicio, useAuth } from "@/features/auth/AuthContext";
 import LoginPage from "@/features/auth/LoginPage";
-import ResultadoPage from "@/features/resultados/ResultadoPage";
 import PerfilFormPage from "@/features/perfiles/PerfilFormPage";
+import ResultadoPage from "@/features/resultados/ResultadoPage";
 import CasosPage from "@/features/casos/CasosPage";
 import EstadisticasPage from "@/features/estadisticas/EstadisticasPage";
+import AdminDashboardPage from "@/features/admin/AdminDashboardPage";
+import EquipoPage from "@/features/admin/EquipoPage";
+import ActivarCuentaPage from "@/features/auth/ActivarCuentaPage";
 import { RequireAuth, SoloInvitados } from "@/features/auth/RequireAuth";
 
 function Inicio() {
@@ -20,6 +22,9 @@ export function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<Inicio />} />
+
+      {/* Público: enlace de invitación o de restablecimiento de contraseña */}
+      <Route path="/activar/:token" element={<ActivarCuentaPage />} />
 
       <Route element={<SoloInvitados />}>
         <Route path="/login" element={<LoginPage />} />
@@ -39,7 +44,8 @@ export function AppRouter() {
       {/* Administrador */}
       <Route element={<RequireAuth rol="administrador" />}>
         <Route element={<AppLayout />}>
-          <Route path="/admin" element={<EnConstruccion titulo="Dashboard institucional" />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/equipo" element={<EquipoPage />} />
         </Route>
       </Route>
 
