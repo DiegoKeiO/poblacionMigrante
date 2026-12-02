@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, KeyRound, LogIn } from "lucide-react";
 import { ApiError } from "@/api/client";
 import { Alert, Button, Field, Input } from "@/components/ui";
@@ -114,6 +114,12 @@ export default function LoginPage() {
 
       <p className="mt-6 text-center text-sm text-slate-500">
         ¿No tiene cuenta? Solicite una invitación al administrador de su institución.
+      </p>
+      <p className="mt-2 text-center text-sm text-slate-500">
+        ¿Recibió un informe?{" "}
+        <Link to="/verificar" className="font-semibold text-brand-700 hover:underline">
+          Verifique su autenticidad
+        </Link>
       </p>
       <p className="mt-8 text-center text-xs text-slate-400">
         Tratamiento de datos conforme a la Ley N.° 29733 de Protección de Datos Personales.

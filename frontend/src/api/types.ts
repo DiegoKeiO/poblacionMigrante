@@ -255,5 +255,7 @@ export type Verificacion =
       resultado: string;
       codigo_perfil: string;
       version_modelo: string;
+      institucion: string;
+      hay_evaluacion_posterior: boolean;
     }
   | { valido: false };

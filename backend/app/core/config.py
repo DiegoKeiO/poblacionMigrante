@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     FRONTEND_URL: str = "http://localhost:5173"
     HORAS_INVITACION: int = 72
     HORAS_RESTABLECIMIENTO: int = 24
+    VERIFICACION_KEY: str | None = None
 
     @property
     def cors_origins_list(self) -> list[str]:
