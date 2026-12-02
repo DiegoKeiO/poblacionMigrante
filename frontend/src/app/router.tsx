@@ -6,6 +6,8 @@ import { rutaInicio, useAuth } from "@/features/auth/AuthContext";
 import LoginPage from "@/features/auth/LoginPage";
 import ResultadoPage from "@/features/resultados/ResultadoPage";
 import PerfilFormPage from "@/features/perfiles/PerfilFormPage";
+import CasosPage from "@/features/casos/CasosPage";
+import EstadisticasPage from "@/features/estadisticas/EstadisticasPage";
 import { RequireAuth, SoloInvitados } from "@/features/auth/RequireAuth";
 
 function Inicio() {
@@ -26,11 +28,11 @@ export function AppRouter() {
       {/* Trabajador de ONG */}
       <Route element={<RequireAuth rol="trabajador" />}>
         <Route element={<AppLayout />}>
-          <Route path="/casos" element={<EnConstruccion titulo="Mis casos" />} />
+          <Route path="/casos" element={<CasosPage />} />
           <Route path="/perfiles/nuevo" element={<PerfilFormPage />} />
           <Route path="/perfiles/:id/editar" element={<PerfilFormPage />} />
           <Route path="/resultados/:id" element={<ResultadoPage />} />
-          <Route path="/estadisticas" element={<EnConstruccion titulo="Estadísticas" />} />
+          <Route path="/estadisticas" element={<EstadisticasPage />} />
         </Route>
       </Route>
 

@@ -173,6 +173,7 @@ export interface FiltrosHistorial {
   sexo?: string;
   nacionalidad?: string;
   q?: string;
+  trabajador_id?: string;
 }
 
 export interface HistorialItem {
@@ -190,6 +191,7 @@ export interface HistorialItem {
   edad: number | null;
   nacionalidad: string | null;
   nacionalidad_etiqueta: string | null;
+  condicion_laboral_actual?: string | null;
 }
 
 export interface ItemDistribucion {
