@@ -58,6 +58,7 @@ def listar(db: Session, usuario: Usuario, f: FiltrosHistorial, page: int, page_s
             edad=r["edad"],
             nacionalidad=r["nacionalidad"],
             nacionalidad_etiqueta=ETIQUETAS["nacionalidad"].get(r["nacionalidad"]) if r["nacionalidad"] else None,
+            condicion_laboral_actual=r["condicion_laboral_actual"],
         )
         for r in filas
     ]

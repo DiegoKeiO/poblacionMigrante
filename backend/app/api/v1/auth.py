@@ -17,7 +17,7 @@ def listar_instituciones(db: Session = Depends(get_db)):
     return institucion_repo.list_activas(db)
 
 
-@router.post("/registro", response_model=UsuarioOut, status_code=status.HTTP_201_CREATED)
+#@router.post("/registro", response_model=UsuarioOut, status_code=status.HTTP_201_CREATED)
 def registro(datos: RegistroRequest, db: Session = Depends(get_db)):
     return auth_service.registrar(db, datos)
 

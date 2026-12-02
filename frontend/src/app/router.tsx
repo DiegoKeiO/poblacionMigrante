@@ -4,7 +4,7 @@ import { EnConstruccion } from "@/components/layout/EnConstruccion";
 import { NoEncontrado } from "@/components/layout/NoEncontrado";
 import { rutaInicio, useAuth } from "@/features/auth/AuthContext";
 import LoginPage from "@/features/auth/LoginPage";
-import RegistroPage from "@/features/auth/RegistroPage";
+import ResultadoPage from "@/features/resultados/ResultadoPage";
 import PerfilFormPage from "@/features/perfiles/PerfilFormPage";
 import { RequireAuth, SoloInvitados } from "@/features/auth/RequireAuth";
 
@@ -21,7 +21,6 @@ export function AppRouter() {
 
       <Route element={<SoloInvitados />}>
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/registro" element={<RegistroPage />} />
       </Route>
 
       {/* Trabajador de ONG */}
@@ -30,7 +29,7 @@ export function AppRouter() {
           <Route path="/casos" element={<EnConstruccion titulo="Mis casos" />} />
           <Route path="/perfiles/nuevo" element={<PerfilFormPage />} />
           <Route path="/perfiles/:id/editar" element={<PerfilFormPage />} />
-          <Route path="/resultados/:id" element={<EnConstruccion titulo="Resultado de la predicción" />} />
+          <Route path="/resultados/:id" element={<ResultadoPage />} />
           <Route path="/estadisticas" element={<EnConstruccion titulo="Estadísticas" />} />
         </Route>
       </Route>

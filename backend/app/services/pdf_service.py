@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import io
 from datetime import datetime, timedelta, timezone
 
@@ -90,9 +91,21 @@ def medidor(nivel: str, paleta: dict, ancho: float = 75 * mm) -> Drawing:
                      fillColor=colors.black if activo else GRIS))
     return d
 
+DESFAVORABLES = {"Desempleado", "Empleado_Informal"}
+CLASE_TEXTO = {"Desempleado": "desempleo", "Empleado": "empleo",
+               "Empleado_Formal": "empleo formal", "Empleado_Informal": "empleo informal"}
+PARES_ETAPA = {"E1": ("Desempleado", "Empleado"), "E2": ("Empleado_Formal", "Empleado_Informal")}
 
-def grafico_shap(factores: list[dict], clase_explicada: str, ancho: float = ANCHO) -> Drawing:
-    """Barras horizontales divergentes: derecha = empuja hacia el resultado explicado."""
+
+def _polos(etapa: str, sentido: str) -> tuple[str, str]:
+    par = PARES_ETAPA.get(etapa, ("", ""))
+    m = re.search(r"hacia\s+(\w+)", sentido or "")
+    pos = m.group(1) if m else par[1]
+    neg = par[0] if pos == par[1] else par[1]
+    return pos, neg
+
+
+def grafico_shap(factores: list[dict], etapa: str, sentido: str, ancho: float = ANCHO) -> Drawing:
     n = len(factores)
     fila = 20
     alto = n * fila + 24
@@ -106,15 +119,17 @@ def grafico_shap(factores: list[dict], clase_explicada: str, ancho: float = ANCH
     for i, f in enumerate(factores):
         y = alto - 18 - i * fila
         w = f["shap"] * esc
-        col = ROJO if f["shap"] > 0 else VERDE if f["shap"] < 0 else GRIS
+        col = GRIS if f["shap"] == 0 else (ROJO if f["empuja_hacia"] in DESFAVORABLES else VERDE)
         x0 = cx if w >= 0 else cx + w
         d.add(Rect(x0, y, max(abs(w), 0.8), 11, fillColor=col, strokeColor=None))
         d.add(String(col_txt - 4, y + 2.5, _recortar(f["nombre"], 34), textAnchor="end", fontSize=8,
                      fontName="Helvetica-Bold"))
-    d.add(String(cx + zona / 4, 2, "empuja hacia el resultado", textAnchor="middle", fontSize=7, fontName="Helvetica", fillColor=ROJO))
-    d.add(String(cx - zona / 4, 2, "empuja en contra", textAnchor="middle", fontSize=7, fontName="Helvetica", fillColor=VERDE))
+    pos, neg = _polos(etapa, sentido)
+    d.add(String(cx + zona / 4, 2, f"hacia {CLASE_TEXTO.get(pos, pos)} →", textAnchor="middle", fontSize=7,
+                 fontName="Helvetica", fillColor=ROJO if pos in DESFAVORABLES else VERDE))
+    d.add(String(cx - zona / 4, 2, f"← hacia {CLASE_TEXTO.get(neg, neg)}", textAnchor="middle", fontSize=7,
+                 fontName="Helvetica", fillColor=ROJO if neg in DESFAVORABLES else VERDE))
     return d
-
 
 def _recortar(t: str, n: int) -> str:
     return t if len(t) <= n else t[: n - 1] + "…"
@@ -268,33 +283,34 @@ def construir_pdf(pred: dict, snapshot: dict, codigo: str, url_verificacion: str
                                        onPage=cabecera)])
     s = []
     s += [_bloque_resultado(pred), Spacer(1, 4)]
+    adv = Table([[_p("<b>Importante.</b> " + _esc(pred["advertencia"]), PEQ)]], colWidths=[ANCHO])
+    adv.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.6, AMBAR), ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FFF8E5")),
+                             ("LEFTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 6),
+                             ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
+    s += [adv, Spacer(1, 6)]
     s += [_p("Datos del perfil utilizados en la predicción", H2), _tabla_perfil(snapshot)]
     s += [_p("Factores que más influyeron en el resultado", H2),
           _p(_esc(pred["sentido_shap"]), PEQ), Spacer(1, 4)]
-    s += [grafico_shap(pred["factores"], pred["etapa_explicada"]), Spacer(1, 3)]
-    filas = [[_p(_esc(f["nombre"]), CELDA_K), _p(_esc(f["etiqueta"]), TXT), _p(_esc(str(f["empuja_hacia"])), PEQ)]
+    s += [grafico_shap(pred["factores"], pred["etapa_explicada"], pred["sentido_shap"]), Spacer(1, 3)]
+    filas = [[_p(_esc(f["nombre"]), CELDA_K), _p(_esc(f["etiqueta"]), TXT), _p(_esc(CLASE_TEXTO.get(f["empuja_hacia"], str(f["empuja_hacia"]))), PEQ)]
              for f in pred["factores"]]
     tf = Table([[_p("Variable", CELDA_K), _p("Valor del perfil", CELDA_K), _p("Efecto", CELDA_K)]] + filas,
                colWidths=[ANCHO * 0.34, ANCHO * 0.33, ANCHO * 0.33])
     tf.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.4, LINEA), ("BACKGROUND", (0, 0), (-1, 0), GRIS_CLARO),
                             ("VALIGN", (0, 0), (-1, -1), "TOP")]))
     s += [tf]
-    if pred["areas_recomendadas"]:
-        s += [KeepTogether([_p("Áreas recomendadas de orientación", H2),
-                            _p("Cantidad de recomendaciones por área.", PEQ), Spacer(1, 3),
-                            grafico_areas(pred["areas_recomendadas"])])]
     ae = pred.get("areas_empleo")
     if ae and ae.get("areas"):
         s += [KeepTogether([_p("Áreas de empleo sugeridas", H2),
                             _p(f"Según migrantes con formación similar a la suya ({_esc(ae['descripcion_formacion'])}; "
                                f"{ae['casos_referencia']} casos de referencia). Cada barra muestra qué porcentaje de ellos tiene empleo formal en esa área.", PEQ), Spacer(1, 4),
                             grafico_areas_empleo(ae["areas"]), Spacer(1, 3), _p(_esc(ae["nota"]), PEQ)])]
+    if pred["areas_recomendadas"]:
+        s += [KeepTogether([_p("Áreas recomendadas de orientación", H2),
+                            _p("Cantidad de recomendaciones por área.", PEQ), Spacer(1, 3),
+                            grafico_areas(pred["areas_recomendadas"])])]
     s += [_p("Recomendaciones personalizadas", H2)] + _recomendaciones(pred["recomendaciones"])
     s += [Spacer(1, 10)]
-    adv = Table([[_p("<b>Importante.</b> " + _esc(pred["advertencia"]), PEQ)]], colWidths=[ANCHO])
-    adv.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.6, AMBAR), ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FFF8E5")),
-                             ("LEFTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 6),
-                             ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
-    s += [KeepTogether([adv, Spacer(1, 8), _caja_verificacion(codigo, url_verificacion, cod_perfil, str(pred["id"]))])]
+    s += [KeepTogether([_caja_verificacion(codigo, url_verificacion, cod_perfil, str(pred["id"]))])]
     doc.build(s)
     return buf.getvalue()

@@ -176,7 +176,7 @@ export default function PerfilFormPage() {
       marcarGuardado(firmaActual);
       const pred = await prediccionesApi.ejecutar(p.id);
       queryClient.setQueryData(["prediccion", pred.id], pred);
-      for (const k of ["historial", "estadisticas", "predicciones-perfil"]) void queryClient.invalidateQueries({ queryKey: [k] });
+      for (const k of ["historial", "estadisticas", "predicciones-perfil", "perfil"]) void queryClient.invalidateQueries({ queryKey: [k] });
       navigate(`/resultados/${pred.id}`);
     } catch (e) {
       setErrorAccion(mensaje(e, "No se pudo calcular la predicción."));

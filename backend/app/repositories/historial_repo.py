@@ -33,7 +33,6 @@ def _scope(institucion_id: uuid.UUID, usuario_id: uuid.UUID | None):
 
 
 def _ultimas(institucion_id: uuid.UUID, usuario_id: uuid.UUID, f: FiltrosHistorial):
-    """Una fila por perfil con su ÚLTIMA predicción, ya filtrada. Base de listado y estadísticas."""
     rn = func.row_number().over(
         partition_by=Prediccion.perfil_id,
         order_by=(Prediccion.fecha_prediccion.desc(), Prediccion.id.desc()),
@@ -70,6 +69,7 @@ def _ultimas(institucion_id: uuid.UUID, usuario_id: uuid.UUID, f: FiltrosHistori
             PerfilMigrante.sexo,
             PerfilMigrante.edad,
             PerfilMigrante.nacionalidad,
+            PerfilMigrante.condicion_laboral_actual,
         )
         .join(PerfilMigrante, sub.c.perfil_id == PerfilMigrante.id)
         .where(sub.c.rn == 1)

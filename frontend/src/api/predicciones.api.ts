@@ -8,5 +8,6 @@ export const prediccionesApi = {
 
   listarPorPerfil: (perfilId: string) => api<PrediccionResumen[]>("/predicciones", { query: { perfil_id: perfilId } }),
 
-  descargarPdf: (id: string) => descargar(`/predicciones/${id}/pdf`, undefined, `informe_${id}.pdf`),
+  descargarPdf: (id: string, nombre?: string) =>
+    descargar(`/predicciones/${id}/pdf`, undefined, nombre ?? `informe_${id}.pdf`),
 };

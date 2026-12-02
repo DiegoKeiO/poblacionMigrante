@@ -6,7 +6,7 @@
     "activa_cuando":"permiso ∈ {6,7,8,9}",
     "aplica_a":"Todas",
     "variable_prioridad":"tipo_permiso_migratorio",
-    "texto":"Inicia el trámite de regularización migratoria en MIGRACIONES. Necesitarás: solicitud (declaración jurada), número y fecha del recibo de pago, copia de tu documento de identidad vigente, y copia de un recibo de servicio público de tu domicilio. Consultas: (01) 200 1000."
+    "texto": "Inicia tu regularización migratoria ante MIGRACIONES. Necesitarás: la solicitud con carácter de declaración jurada (se genera en la sede), el número y la fecha del recibo de pago, copia de tu pasaporte o documento de identidad vigente reconocido como documento de viaje, y copia de un recibo de servicio público con tu domicilio. Consultas: (01) 200 1000 o en la Agencia Digital de MIGRACIONES."
   },
   {
     "id":"R2",
@@ -33,7 +33,7 @@
     "activa_cuando":"permiso = 1",
     "aplica_a":"Todas",
     "variable_prioridad":"tipo_permiso_migratorio",
-    "texto":"Tu Permiso Temporal de Permanencia (CPP\/PTP) es un documento habilitante para trabajar, y es aceptado en la Bolsa de Trabajo, en Capacita-T, en SUNAFIL y para tramitar tu RUC."
+    "texto": "Tu Carné de Permiso Temporal de Permanencia (CPP) te permite firmar contratos de trabajo y es aceptado en la Bolsa de Trabajo, en Capacita-T, en SUNAFIL y para inscribirte en el RUC."
   },
   {
     "id":"R5",
@@ -141,7 +141,7 @@
     "activa_cuando":"obtuvo_titulo=2 ∧ (estudios superiores en Perú ∨ en Venezuela)",
     "aplica_a":"Todas",
     "variable_prioridad":"",
-    "texto":"Certifica gratuitamente lo que ya sabes hacer: Capacita-T ofrece más de 50 cursos con certificación gratuita en 12 rutas de aprendizaje (análisis de datos, habilidades digitales, gestión de negocios, entre otras)."
+    "texto": "Fortalece tu perfil con cursos gratuitos con certificación en Capacita-T (Empleos Perú): más de 50 cursos en 12 rutas de aprendizaje, como análisis de datos, habilidades digitales o gestión de negocios. Puedes registrarte con DNI, CE o CPP."
   },
   {
     "id":"R17",
@@ -186,7 +186,7 @@
     "activa_cuando":"clase = Informal",
     "aplica_a":"Empleado_Informal",
     "variable_prioridad":"",
-    "texto":"La formalización laboral mejora directamente el nivel de ingresos: entre la población migrante venezolana en Perú, quienes trabajan en dependencia formal ganan en promedio S\/993, mientras que los empleadores formalizados llegan a S\/2,553."
+    "texto": "Formalizar tu trabajo puede mejorar tus ingresos: entre la población venezolana en el Perú, quienes trabajan en planilla ganaban en promedio S/ 1,696 al mes, frente a S/ 1,305 de quienes trabajaban con recibos por honorarios (datos de 2020–2021)."
   },
   {
     "id":"R23",
@@ -204,7 +204,7 @@
     "activa_cuando":"clase = Informal",
     "aplica_a":"Empleado_Informal",
     "variable_prioridad":"",
-    "texto":"Conoce tus derechos laborales y, si los necesitas, presenta consultas en SUNAFIL Responde o denuncias confidenciales (necesitarás el RUC de la empresa, su dirección, y boletas o contrato)."
+    "texto": "Conoce tus derechos laborales: puedes hacer consultas gratuitas en SUNAFIL Responde y presentar denuncias confidenciales contra empresas privadas con tu DNI, CE, carné de solicitante de refugio o CPP. Para denunciar necesitas el RUC de la empresa, la dirección del centro de trabajo y documentos de sustento (boletas o contrato)."
   },
   {
     "id":"R25",
@@ -213,7 +213,7 @@
     "activa_cuando":"clase = Informal",
     "aplica_a":"Empleado_Informal",
     "variable_prioridad":"",
-    "texto":"Si trabajas de forma independiente, inscríbete en el RUC como persona natural (trámite presencial en un Centro de Servicios al Contribuyente o MAC): necesitas DNI, CE, CPP o pasaporte con calidad migratoria habilitante. Luego activa tu RUC y solicita tu Clave SOL."
+    "texto": "Si trabajas de forma independiente, inscríbete en el RUC como persona natural. Con documentos distintos al DNI, el trámite es presencial en un Centro de Servicios al Contribuyente de la SUNAT o, previa cita, en un Centro MAC. Necesitas CE, CPP o pasaporte con una calidad migratoria que te permita generar rentas en el Perú. Luego activa tu RUC y solicita tu Clave SOL."
   },
   {
     "id":"R26",

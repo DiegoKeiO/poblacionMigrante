@@ -1,9 +1,3 @@
-"""Sincroniza la BD con los artefactos del modelo cargado.
-
-- versiones_modelo: registra la versión del modelo en uso (trazabilidad).
-- catalogo_reglas: inserta las reglas de catalogo_reglas.json que aún no estén.
-Es idempotente: si ya existen, no hace nada.
-"""
 from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -12,6 +6,20 @@ from app.inference.model_loader import ModeloProduccion
 from app.models.catalogo_regla import CatalogoRegla
 from app.models.version_modelo import VersionModelo
 from app.repositories import catalogo_repo, version_modelo_repo
+
+
+def _campos_regla(codigo: str, r: dict) -> dict:
+    return {
+        "tipo": r["area_id"],
+        "area_tematica": r["area"],
+        "clase_objetivo": str(r.get("aplica_a", "Todas"))[:30],
+        "condicion_disparo": {
+            "activa_cuando": r.get("activa_cuando"),
+            "variable_prioridad": r.get("variable_prioridad") or None,
+        },
+        "titulo": f"{codigo}: {r['area']}"[:150],
+        "descripcion_accionable": r["texto"],
+    }
 
 
 def _sincronizar(db: Session, modelo: ModeloProduccion) -> VersionModelo:
@@ -30,22 +38,14 @@ def _sincronizar(db: Session, modelo: ModeloProduccion) -> VersionModelo:
 
     existentes = catalogo_repo.por_codigos(db, list(modelo.catalogo))
     for codigo, r in modelo.catalogo.items():
-        if codigo in existentes:
+        campos = _campos_regla(codigo, r)
+        regla = existentes.get(codigo)
+        if regla is None:
+            db.add(CatalogoRegla(codigo_regla=codigo, **campos))
             continue
-        db.add(
-            CatalogoRegla(
-                codigo_regla=codigo,
-                tipo=r["area_id"],
-                area_tematica=r["area"],
-                clase_objetivo=str(r.get("aplica_a", "Todas"))[:30],
-                condicion_disparo={
-                    "activa_cuando": r.get("activa_cuando"),
-                    "variable_prioridad": r.get("variable_prioridad") or None,
-                },
-                titulo=f"{codigo}: {r['area']}"[:150],
-                descripcion_accionable=r["texto"],
-            )
-        )
+        for nombre, valor in campos.items():
+            if getattr(regla, nombre) != valor:
+                setattr(regla, nombre, valor)
     db.commit()
     return version
 
@@ -54,6 +54,5 @@ def sincronizar(db: Session, modelo: ModeloProduccion) -> VersionModelo:
     try:
         return _sincronizar(db, modelo)
     except IntegrityError:
-        # Dos primeras predicciones simultáneas: la otra ya insertó. Se reintenta leyendo.
         db.rollback()
         return _sincronizar(db, modelo)

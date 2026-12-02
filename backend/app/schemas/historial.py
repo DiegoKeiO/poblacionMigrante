@@ -19,6 +19,7 @@ class HistorialItemOut(BaseModel):
     edad: int | None
     nacionalidad: str | None
     nacionalidad_etiqueta: str | None
+    condicion_laboral_actual: str | None = None
 
 
 class HistorialListOut(BaseModel):
