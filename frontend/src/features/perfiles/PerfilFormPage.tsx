@@ -40,7 +40,7 @@ const COMO_CHIPS: CampoCategorico[] = ["sexo", "estado_civil", "nacionalidad", "
 const AYUDA: Partial<Record<CampoForm, string>> = {
   nivel_educ_venezuela: "Último nivel alcanzado antes de llegar al Perú.",
   nivel_educ_peru: "Si no estudió en el Perú, elija «No ha estudiado en el Perú».",
-  obtuvo_titulo: "Se pregunta solo para estudios universitarios completos o de posgrado.",
+  obtuvo_titulo: "Se pregunta para técnico superior completo, universitario completo o posgrado.",
   homologo_titulo_peru: "Reconocimiento o revalidación del título ante SUNEDU u otra entidad.",
   tiempo_residencia_anios: "Puede usar decimales: 1.5 = un año y medio.",
   condicion_laboral_actual: "Opcional. No la usa el modelo; sirve para el seguimiento del caso.",

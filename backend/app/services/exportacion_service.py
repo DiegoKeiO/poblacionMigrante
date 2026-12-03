@@ -16,6 +16,6 @@ def generar_pdf(db: Session, usuario: Usuario, prediccion_id: uuid.UUID) -> tupl
         raise AppError(404, "Predicción no encontrada.")
     pred = prediccion_service.a_respuesta(p).model_dump()
     codigo = generar_codigo(p.id, p.fecha_prediccion, p.clase_predicha)
-    url = f"{settings.PUBLIC_BASE_URL}/api/v1/verificar/{p.id}?codigo={codigo}"
+    url = f"{settings.FRONTEND_URL.rstrip('/')}/verificar/{p.id}?codigo={codigo}"
     pdf = construir_pdf(pred, p.inputs_snapshot, codigo, url)
     return pdf, f"informe_{p.perfil.codigo_identificador}.pdf"

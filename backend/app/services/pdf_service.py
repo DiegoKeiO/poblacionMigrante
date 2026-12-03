@@ -234,8 +234,9 @@ def _caja_verificacion(codigo: str, url: str, codigo_perfil: str, pred_id: str) 
         _p("<b>Verificación de autenticidad</b>", TXT),
         _p(f"Código de perfil: <b>{_esc(codigo_perfil)}</b> (el mismo que le entregó la institución).", PEQ),
         _p(f"Código de verificación: <font name='Courier-Bold' size='11'>{codigo}</font>", TXT),
-        _p(f"Escanee el QR o ingrese a:<br/>{_esc(url)}<br/>para comprobar que este documento fue emitido por "
-           f"EmpleoIA Migrante. La verificación solo muestra fecha y resultado; no revela datos personales.", PEQ),
+        _p(f"Escanee el QR o ingrese a <b>{_esc(url.split('/verificar/')[0])}/verificar</b> y escriba el código de "
+           f"perfil y el código de verificación para comprobar que este documento fue emitido por EmpleoIA Migrante. "
+           f"La verificación solo muestra fecha, resultado e institución; no revela datos personales.", PEQ),
     ]
     t = Table([[qr_imagen(url), texto]], colWidths=[30 * mm, ANCHO - 30 * mm])
     t.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.8, AZUL), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),

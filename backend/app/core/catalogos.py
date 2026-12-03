@@ -149,10 +149,12 @@ def derivar_educacion(nivel_ven: str, nivel_peru: str) -> dict[str, float | None
 
 
 def aplica_titulo(nivel_ven: str) -> bool:
-    """'obtuvo_titulo' solo se responde con nivel_educ_venezuela en 10 u 11 (criterio común:
-    ENPOVE solo lo pregunta ahí; en ENAHOPV se igualó en el preprocesamiento).
-    En cualquier otro caso el valor entrenado es 'No Especificado'."""
-    return int(float(nivel_ven)) in (10, 11)
+    """'obtuvo_titulo' se responde con nivel_educ_venezuela en 8, 10 u 11.
+
+    Verificado en X_train_final: técnico superior completa (8) tiene 307 'Sí' y 31 'No'
+    (y 301 'No Especificado'); universitaria completa (10) y posgrado (11) también lo responden.
+    Ningún otro nivel tiene título respondido. En los demás casos el valor entrenado es 'No Especificado'."""
+    return int(float(nivel_ven)) in (8, 10, 11)
 
 
 def aplica_homologacion(obtuvo_titulo: str) -> bool:

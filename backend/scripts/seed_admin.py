@@ -3,19 +3,23 @@
 Uso (desde backend/):
     python -m scripts.seed_admin
 """
+import os
 from sqlalchemy import select
 
 from app.core.security import hash_password
 from app.db.session import SessionLocal
 from app.models import Institucion, Usuario
 
-INSTITUCION = {"nombre": "Institución de prueba", "siglas": "IP", "ruc": "20000000001"}
-ADMIN = {
-    "nombre_completo": "Administrador Demo",
-    "correo": "admin@demo.pe",
-    "password": "Admin12345",
+INSTITUCION = {
+    "nombre": os.getenv("INST_NOMBRE", "Institución de prueba"),
+    "siglas": os.getenv("INST_SIGLAS", "IP"),
+    "ruc": os.getenv("INST_RUC", "20000000001"),
 }
-
+ADMIN = {
+    "nombre_completo": os.getenv("ADMIN_NOMBRE", "Administrador Demo"),
+    "correo": os.getenv("ADMIN_CORREO", "admin@demo.pe"),
+    "password": os.getenv("ADMIN_PASSWORD", "Admin12345"),
+}
 
 def main() -> None:
     db = SessionLocal()
