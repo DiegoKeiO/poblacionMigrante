@@ -9,8 +9,8 @@ const variantes: Record<Variante, string> = {
   primario: "bg-brand-700 text-white hover:bg-brand-800 shadow-sm shadow-brand-700/20",
   secundario: "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 hover:border-slate-400",
   fantasma: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
-  peligro: "bg-red-600 text-white hover:bg-red-700",
-  peligroSuave: "bg-red-100 text-red-700 hover:bg-red-700",
+  peligro: "bg-red-600 text-white hover:bg-red-500 shadow-sm shadow-red-600/20",
+  peligroSuave: "bg-red-50 text-red-700 ring-1 ring-red-200 hover:bg-red-600 hover:text-white hover:ring-red-600",
   claro: "bg-white text-ink hover:bg-slate-100",
 };
 

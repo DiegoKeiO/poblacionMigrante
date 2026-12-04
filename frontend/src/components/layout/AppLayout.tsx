@@ -4,6 +4,7 @@ import type { Rol } from "@/api/types";
 import { useAuth } from "@/features/auth/AuthContext";
 import { Alert, Badge, cn } from "@/components/ui";
 import { Logo } from "./Logo";
+import { BotonTema } from "./BotonTema";
 
 interface ItemNav {
   to: string;
@@ -61,6 +62,7 @@ export function AppLayout() {
             <span className="grid size-9 place-items-center rounded-full bg-brand-50 text-sm font-bold text-brand-700 ring-1 ring-brand-100">
               {iniciales(usuario.nombre_completo)}
             </span>
+            <BotonTema />
             <button
               onClick={salir}
               className="grid size-9 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-red-600"

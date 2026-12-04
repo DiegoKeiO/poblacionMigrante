@@ -6,6 +6,7 @@ import { ApiError } from "@/api/client";
 import { verificacionApi } from "@/api/verificacion.api";
 import type { Verificacion } from "@/api/types";
 import { Logo } from "@/components/layout/Logo";
+import { BotonTema } from "@/components/layout/BotonTema";
 import { Alert, Button, Cargando, Field, Input } from "@/components/ui";
 import { fechaHora } from "@/lib/formato";
 
@@ -101,9 +102,12 @@ export default function VerificarPage() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4">
           <Logo subtitulo="Verificación de informes" />
-          <Link to="/login" className="flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">
-            <LogIn className="size-4" /> Personal de ONG
-          </Link>
+          <div className="flex items-center gap-2">
+            <BotonTema />
+            <Link to="/login" className="flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline">
+              <LogIn className="size-4" /> Personal de ONG
+            </Link>
+          </div>
         </div>
       </header>
 
